@@ -267,6 +267,22 @@
   }
 
   var PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  /* протоколы 1947 года: свёрнуты внутри военного периода, ссылка #docs их раскрывает */
+  var docs = $('#docs');
+  function openDocs() {
+    docs.open = true;
+    docs.scrollIntoView();
+  }
+  document.querySelectorAll('a[href="#docs"]').forEach(function (a) {
+    a.addEventListener('click', function () { docs.open = true; });
+  });
+
+  $('#docsClose').addEventListener('click', function () {
+    docs.open = false;
+    docs.scrollIntoView({ block: 'center' });
+    docs.querySelector('summary').focus({ preventScroll: true });
+  });
+
   function renderPeriods() {
     var ol = $('#periods');
     ol.innerHTML = PERIODS.map(function (p) {
@@ -285,11 +301,12 @@
         '<p class="period-years">' + esc(p.years) + '</p>' +
         '<div class="period-main"><h3>' + esc(p.title) + '</h3><p class="period-places">' + esc(p.places) + '</p>' +
         '<p class="period-summary">' + esc(p.summary) + '</p>' +
-        (p.doc ? '<p class="period-doc"><a href="#docs">' + esc(p.doc) + '</a></p>' : '') +
         (chips ? '<ul class="period-chapters" aria-label="Главы рассказа">' + chips + '</ul>' : '') +
         (photos ? '<div class="period-photos">' + photos + '</div>' : '') + '</div>' +
         '<ul class="events" aria-label="События">' + events + '</ul></li>';
     }).join('');
+    var war = $('#period-war');
+    if (war) war.appendChild(docs);
     ol.addEventListener('click', function (e) {
       var ev = e.target.closest('.event');
       if (ev) { playFrom(+ev.dataset.t); return; }
@@ -797,9 +814,11 @@
     if (saved > 30 && saved < duration() - 15) offerResume('Продолжить с ' + fmt(saved), saved);
     update(0);
   }
+  if (location.hash === '#docs') setTimeout(openDocs, 60);
   window.addEventListener('hashchange', function () {
     var t = hashTime();
     if (t != null) { seek(t); scrollToTime(t); }
+    else if (location.hash === '#docs') openDocs();
   });
 
   if ('mediaSession' in navigator) {
