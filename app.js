@@ -285,6 +285,7 @@
         '<p class="period-years">' + esc(p.years) + '</p>' +
         '<div class="period-main"><h3>' + esc(p.title) + '</h3><p class="period-places">' + esc(p.places) + '</p>' +
         '<p class="period-summary">' + esc(p.summary) + '</p>' +
+        (p.doc ? '<p class="period-doc"><a href="#docs">' + esc(p.doc) + '</a></p>' : '') +
         (chips ? '<ul class="period-chapters" aria-label="Главы рассказа">' + chips + '</ul>' : '') +
         (photos ? '<div class="period-photos">' + photos + '</div>' : '') + '</div>' +
         '<ul class="events" aria-label="События">' + events + '</ul></li>';
@@ -697,13 +698,15 @@
 
   /* ---------- фотографии ---------- */
   var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbListen = $('#lbListen'), lbT = null;
-  function openPhoto(src) {
-    var ph = PHOTOS.filter(function (p) { return p.src === src; })[0] || { src: src, caption: '' };
+  function openPhoto(src, btn) {
+    var ph = PHOTOS.filter(function (p) { return p.src === src; })[0] || { src: src, caption: (btn && btn.dataset.caption) || '' };
     if (!lb.showModal) { window.open(src, '_blank'); return; }
     lbImg.src = src; lbImg.alt = ph.caption; lbCap.textContent = ph.caption;
     lbT = ph.t != null ? ph.t : null;
     lbListen.hidden = lbT == null;
+    lb.classList.toggle('lb-doc', !!btn && btn.hasAttribute('data-doc'));   // сканы открываются крупно, их можно двигать
     lb.showModal();
+    $('#lbView').scrollTo(0, 0);
   }
   lbListen.addEventListener('click', function () {
     lb.close();
@@ -718,7 +721,9 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-photo]');
-    if (b) { e.preventDefault(); openPhoto(b.dataset.photo); }
+    if (b) { e.preventDefault(); openPhoto(b.dataset.photo, b); return; }
+    var l = e.target.closest('[data-listen]');
+    if (l) playFrom(+l.dataset.listen);
   });
 
   textBox.addEventListener('click', function (e) {

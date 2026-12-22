@@ -449,3 +449,46 @@ img { max-width: 100%; height: auto; display: block; }
 html.is-playing .arev { animation-play-state: running; }
 @keyframes arev-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .arev { animation: none; } }
+
+/* ---------- протоколы 1947 года ---------- */
+.docs { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem 4.5rem; scroll-margin-top: 1.5rem; }
+.docs .q { color: var(--ink-soft); font-family: var(--sans); font-size: .85em; }
+.docs .unclear { color: var(--ink-soft); font-family: var(--sans); font-size: .85em; }
+.docs a, .period-doc a { color: var(--red); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.docs a:hover, .period-doc a:hover { text-decoration-thickness: 2px; }
+.period-doc { margin-top: .7rem; font-family: var(--sans); font-size: 1.05rem; }
+
+/* две записи об одном дне, сшитые красной нитью */
+.echo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3.5rem; padding: 2rem 0; margin-bottom: 3.5rem;
+  background:
+    linear-gradient(90deg, var(--red) 0 9px, transparent 9px 15px) top left / 15px 2px repeat-x,
+    linear-gradient(90deg, var(--red) 0 9px, transparent 9px 15px) bottom left / 15px 2px repeat-x; }
+.echo blockquote { margin: 0; }
+.echo blockquote p { font-size: 1.4rem; line-height: 1.45; }
+.echo footer { margin-top: .8rem; font-family: var(--sans); color: var(--ink-soft); font-size: 1rem;
+  display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.echo-note { grid-column: 1 / -1; max-width: 42rem; }
+
+.doc { margin-bottom: 3.5rem; }
+.doc h3 { font-size: 1.65rem; }
+.doc-sub { max-width: 42rem; margin-top: .4rem; color: var(--ink-soft); }
+.doc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 3rem; align-items: start; margin-top: 2rem; }
+.doc-scan { position: sticky; top: 1rem; border: 0; padding: 0; background: none; cursor: zoom-in; display: block; justify-self: center; }
+.doc-scan img { max-height: calc(100vh - var(--player-h) - 2rem); width: auto; box-shadow: 0 14px 22px -14px rgba(60, 40, 20, .55); }
+.doc-col h4 { margin: 0 0 .7rem; font-family: var(--sans); font-weight: 500; font-size: 1rem; color: var(--ink-soft); font-variant-numeric: lining-nums; }
+.doc-text + h4 { margin-top: 2rem; }
+.doc-text p { margin-bottom: .9rem; overflow-wrap: break-word; }
+.doc-text .doc-q { font-family: var(--sans); font-size: 1.04rem; color: var(--ink-soft); }
+.doc-a .who { color: var(--red); }
+.doc-sign { font-family: var(--hand); color: var(--ink-soft); white-space: nowrap; margin-left: .4rem; }
+.doc-about { max-width: 42rem; font-family: var(--sans); font-size: 1rem; line-height: 1.5; color: var(--ink-soft); display: grid; gap: .7rem; }
+
+/* скан в просмотре: натуральная величина, прокрутка внутри */
+.lb-doc { max-width: 96vw; padding-top: 2.8rem; }
+.lb-doc .lb-view { overflow: auto; max-height: 78vh; }
+.lb-doc .lb-view img { max-width: none; max-height: none; margin: 0; width: 1200px; }
+
+@media (max-width: 52rem) {
+  .echo, .doc-row { grid-template-columns: minmax(0, 1fr); }
+  .doc-scan { position: static; }
+}
